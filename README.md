@@ -1,1 +1,1 @@
-https://github.com/Abuhossin/bangla-x.git
+https://github.com/Abuhossin/bangla-x.g
