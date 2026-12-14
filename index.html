@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08080d">
+<title>Bangla X | বাংলা XX</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#08080d;
+ color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#11111b;
+ padding:18px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ border-bottom:1px solid #333;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+.logo{
+ color:#ff1748;
+ font-size:25px;
+ font-weight:900;
+}
+.logo span{color:white}
+.search{
+ flex:1;
+ max-width:550px;
+ padding:13px;
+ border-radius:30px;
+ background:#20202b;
+ border:1px solid #444;
+ color:white;
+}
+button{
+ background:#ff1748;
+ color:white;
+ border:0;
+ padding:12px 18px;
+ border-radius:25px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.layout{
+ display:grid;
+ grid-template-columns:210px 1fr;
+ gap:20px;
+ padding:20px;
+ max-width:1500px;
+ margin:auto;
+}
+aside{
+ background:#15151e;
+ padding:15px;
+ border-radius:15px;
+ height:max-content;
+}
+.menu{
+ display:block;
+ width:100%;
+ text-align:left;
+ margin-bottom:8px;
+ background:transparent;
+ color:white;
+ border-radius:10px;
+}
+.menu:hover,.menu.active{background:#ff1748}
+main{min-width:0}
+.hero{
+ min-height:270px;
+ border-radius:20px;
+ padding:35px;
+ display:flex;
+ align-items:center;
+ background:linear-gradient(110deg,#263d25,#11111b 70%);
+ border:1px solid #383044;
+}
+.hero h1{
+ font-size:clamp(30px,5vw,55px);
+ line-height:1.2;
+}
+.hero h1 span{color:#ff1748}
+.hero p{margin:15px 0;color:#ddd}
+.categories{
+ display:flex;
+ gap:10px;
+ overflow-x:auto;
+ padding:20px 0;
+}
+.category{
+ background:#20202b;
+ white-space:nowrap;
+}
+.category.active{background:#ff1748}
+h2{font-size:21px;margin:15px 0}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:15px;
+}
+.card{
+ background:#171722;
+ border-radius:13px;
+ overflow:hidden;
+ border:1px solid #30303d;
+}
+.thumb{
+ aspect-ratio:16/9;
+ background:linear-gradient(135deg,#30472e,#29203c);
+ display:grid;
+ place-items:center;
+ font-size:45px;
+}
+.thumb video{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+.card-info{padding:12px}
+.card-info h3{font-size:15px;margin-bottom:8px}
+.meta{color:#aaa;font-size:12px}
+.actions{display:flex;gap:8px;margin-top:10px}
+.small{
+ background:#292936;
+ padding:7px 10px;
+ font-size:12px;
+}
+.upload-box{
+ display:none;
+ background:#171722;
+ padding:20px;
+ border-radius:15px;
+ margin:20px 0;
+}
+.upload-box.show{display:block}
+.upload-box input,.upload-box select{
+ display:block;
+ width:100%;
+ padding:12px;
+ margin:12px 0;
+ background:#292936;
+ color:white;
+ border:1px solid #444;
+ border-radius:8px;
+}
+footer{
+ text-align:center;
+ color:#aaa;
+ padding:30px;
+ border-top:1px solid #333;
+ margin-top:35px;
+}
+@media(max-width:950px){
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .layout{grid-template-columns:1fr}
+ aside{display:flex;overflow-x:auto;gap:5px}
+ .menu{white-space:nowrap;width:auto}
+}
+@media(max-width:600px){
+ header{padding:12px;gap:8px}
+ .logo{font-size:18px}
+ .search{min-width:80px;padding:10px}
+ header button{padding:10px;font-size:12px}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .layout{padding:12px}
+ .hero{padding:20px;min-height:200px}
+ .hero h1{font-size:30px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">▶ Bangla <span>X</span><br>
+ <small>বাংলা XX</small></div>
+
+ <input class="search" id="search"
+ placeholder="ভিডিও খুঁজুন...">
+
+ <button onclick="showUpload()">☁ আপলোড</button>
+</header>
+
+<div class="layout">
+
+<aside>
+ <button class="menu active" onclick="filterVideos('সব')">⌂ হোম</button>
+ <button class="menu" onclick="filterVideos('রোমান্স')">♥ রোমান্স</button>
+ <button class="menu" onclick="filterVideos('কমেডি')">😃 কমেডি</button>
+ <button class="menu" onclick="filterVideos('নাটক')">🎬 নাটক</button>
+ <button class="menu" onclick="filterVideos('মিউজিক')">♫ মিউজিক</button>
+ <button class="menu" onclick="filterVideos('ভ্রমণ')">✈ ভ্রমণ</button>
+ <button class="menu" onclick="filterVideos('শিক্ষা')">📚 শিক্ষা</button>
+</aside>
+
+<main>
+
+<section class="hero">
+ <div>
+  <h1>Bangla <span>X</span><br>বাংলা XX</h1>
+  <p>ভিডিও দেখুন • শেয়ার করুন • উপভোগ করুন</p>
+  <button onclick="showUpload()">এখনই ভিডিও আপলোড করুন ▶</button>
+ </div>
+</section>
+
+<div class="categories">
+ <button class="category active" onclick="filterVideos('সব')">🔥 সবগুলো</button>
+ <button class="category" onclick="filterVideos('রোমান্স')">♥ রোমান্স</button>
+ <button class="category" onclick="filterVideos('কমেডি')">😃 কমেডি</button>
+ <button class="category" onclick="filterVideos('নাটক')">🎬 নাটক</button>
+ <button class="category" onclick="filterVideos('মিউজিক')">♫ মিউজিক</button>
+ <button class="category" onclick="filterVideos('ভ্রমণ')">✈ ভ্রমণ</button>
+ <button class="category" onclick="filterVideos('শিক্ষা')">📚 শিক্ষা</button>
+</div>
+
+<div class="upload-box" id="uploadBox">
+ <h2>নতুন ভিডিও আপলোড</h2>
+
+ <form id="uploadForm">
+  <input id="videoTitle"
+   placeholder="ভিডিওর নাম লিখুন" required>
+
+  <select id="videoCategory">
+   <option>রোমান্স</option>
+   <option>কমেডি</option>
+   <option>নাটক</option>
+   <option>মিউজিক</option>
+   <option>ভ্রমণ</option>
+   <option>শিক্ষা</option>
+  </select>
+
+  <input type="file" id="videoFile"
+   accept="video/*" required>
+
+  <button type="submit">ভিডিও যোগ করুন</button>
+ </form>
+
+ <p class="meta">এটি ডেমো আপলোড। ভিডিও সার্ভারে সংরক্ষিত হয় না।</p>
+</div>
+
+<h2>▶ ট্রেন্ডিং ভিডিও</h2>
+<div class="grid" id="videoGrid"></div>
+
+<h2>▶ নতুন আপলোড</h2>
+<div class="grid" id="newGrid">
+ <p class="meta">এখনো কোনো ভিডিও আপলোড হয়নি।</p>
+</div>
+
+</main>
+</div>
+
+<footer>
+© 2026 Bangla X / বাংলা XX
+<br><br>
+ভিডিও দেখুন • শেয়ার করুন • উপভোগ করুন
+</footer>
+
+<script>
+let videos=[];
+let currentCategory='সব';
+
+const samples=[
+ {title:'প্রকৃতির সুন্দর দৃশ্য',category:'ভ্রমণ',emoji:'🌳'},
+ {title:'মজার ভিডিও',category:'কমেডি',emoji:'😃'},
+ {title:'বাংলা গানের সুর',category:'মিউজিক',emoji:'🎵'},
+ {title:'নতুন নাটকের গল্প',category:'নাটক',emoji:'🎬'}
+];
+
+function showUpload(){
+ document.getElementById('uploadBox')
+ .classList.toggle('show');
+}
+
+function createCard(item){
+ const card=document.createElement('div');
+ card.className='card';
+
+ const thumb=document.createElement('div');
+ thumb.className='thumb';
+
+ if(item.url){
+  const video=document.createElement('video');
+  video.src=item.url;
+  video.controls=true;
+  video.playsInline=true;
+  thumb.appendChild(video);
+ }else{
+  thumb.textContent=item.emoji;
+ }
+
+ const info=document.createElement('div');
+ info.className='card-info';
+
+ const title=document.createElement('h3');
+ title.textContent=item.title;
+
+ const meta=document.createElement('div');
+ meta.className='meta';
+ meta.textContent=item.category+' • Bangla X';
+
+ const actions=document.createElement('div');
+ actions.className='actions';
+
+ const like=document.createElement('button');
+ like.className='small';
+ like.textContent='♥ লাইক';
+ like.onclick=()=>{
+  like.textContent='♥ লাইক দেওয়া হয়েছে';
+ };
+
+ actions.appendChild(like);
+ info.append(title,meta,actions);
+ card.append(thumb,info);
+
+ return card;
+}
+
+function render(){
+ const grid=document.getElementById('videoGrid');
+ const newGrid=document.getElementById('newGrid');
+ grid.replaceChildren();
+ newGrid.replaceChildren();
+
+ const all=[...videos,...samples];
+
+ const q=document.getElementById('search')
+ .value.toLowerCase();
+
+ const filtered=all.filter(v=>
+  (currentCategory==='সব'||
+   v.category===currentCategory)&&
+  v.title.toLowerCase().includes(q)
+ );
+
+ if(!filtered.length){
+  const p=document.createElement('p');
+  p.className='meta';
+  p.textContent='কোনো ভিডিও পাওয়া যায়নি।';
+  grid.appendChild(p);
+ }else{
+  filtered.forEach(v=>grid.appendChild(createCard(v)));
+ }
+
+ if(videos.length){
+  videos.forEach(v=>newGrid.appendChild(createCard(v)));
+ }else{
+  const p=document.createElement('p');
+  p.className='meta';
+  p.textContent='এখনো কোনো নতুন ভিডিও নেই।';
+  newGrid.appendChild(p);
+ }
+}
+
+function filterVideos(category){
+ currentCategory=category;
+ document.querySelectorAll('.menu,.category')
+ .forEach(b=>{
+  b.classList.toggle(
+   'active',
+   b.textContent.includes(category)||
+   (category==='সব'&&b.textContent.includes('সবগুলো'))
+  );
+ });
+ render();
+}
+
+document.getElementById('search')
+.addEventListener('input',render);
+
+document.getElementById('uploadForm')
+.addEventListener('submit',function(e){
+ e.preventDefault();
+
+ const file=document.getElementById('videoFile').files[0];
+
+ if(!file||!file.type.startsWith('video/')){
+  alert('সঠিক ভিডিও নির্বাচন করুন');
+  return;
+ }
+
+ if(file.size>150*1024*1024){
+  alert('ভিডিও ১৫০ MB-এর কম হতে হবে');
+  return;
+ }
+
+ videos.unshift({
+  title:document.getElementById('videoTitle').value,
+  category:document.getElementById('videoCategory').value,
+  url:URL.createObjectURL(file)
+ });
+
+ this.reset();
+ render();
+ alert('ভিডিও যোগ হয়েছে!');
+});
+
+render();
+</script>
+
+</body>
+</html>
